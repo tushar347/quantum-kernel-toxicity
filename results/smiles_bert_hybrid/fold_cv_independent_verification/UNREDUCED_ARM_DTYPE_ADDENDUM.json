@@ -1,0 +1,46 @@
+{
+  "generated_at_utc": "2026-12-17T05:56:07.416605+00:00",
+  "written_by": "scripts/smiles_bert/24_fold_cv_verification_addendum.py",
+  "purpose": "Explain the one non-zero delta in FOLD_CV_INDEPENDENT_VERIFICATION.json and show it is an artefact of the verification script rather than a property of the pipeline.",
+  "source_report": "results\\smiles_bert_hybrid\\fold_cv_independent_verification\\FOLD_CV_INDEPENDENT_VERIFICATION.json",
+  "source_report_modified": false,
+  "recorded_pooled_oof_auroc": 0.7208041150520152,
+  "reported_pooled_oof_auroc": 0.7208841091508437,
+  "reported_abs_delta": 7.999409882841757e-05,
+  "cache_dtype": "float32",
+  "cause": "The spot check passed the cached embedding matrix to the estimator in its stored dtype (float32). qktox.smiles_bert.classical.fit_classical casts its input to float64 before fitting, so the recorded out-of-fold predictions were produced in float64. The standardised float32 and float64 inputs differ in the last bits, which moves the fitted coefficients slightly and the pooled AUROC by 8e-05.",
+  "measurements": [
+    {
+      "input": "cache_dtype_as_loaded",
+      "dtype": "float32",
+      "pooled_oof_auroc": 0.7208841091508437,
+      "abs_delta_vs_recorded": 7.999409882841757e-05,
+      "matches_recorded_exactly": false,
+      "matches_the_verification_report": true
+    },
+    {
+      "input": "float64_as_the_recorded_pipeline_uses",
+      "dtype": "float64",
+      "pooled_oof_auroc": 0.7208041150520152,
+      "abs_delta_vs_recorded": 0.0,
+      "matches_recorded_exactly": true,
+      "matches_the_verification_report": false
+    }
+  ],
+  "conclusion": {
+    "float64_reproduces_the_recorded_value_exactly": true,
+    "float32_reproduces_the_reported_value_exactly": true,
+    "the_unreduced_arm_was_never_affected_by_the_reduction_defect": true,
+    "reason": "The 768-dimensional arm applies no PCA and no ANOVA, so there is no reduction whose fit could have been placed outside the fold. Its recorded out-of-fold protocol refits the scaler and the classifier inside every fold, and the float64 run reproduces the recorded pooled AUROC bit-for-bit.",
+    "reduced_representations_unaffected": true,
+    "reduced_representations_reason": "Every reduction in the verification casts its input to float64 before fitting, which is what the production projection does, so those per-fold and pooled deltas are exactly zero."
+  },
+  "safety": {
+    "source_report_modified": false,
+    "committed_oof_modified": false,
+    "test_partition_loaded": false,
+    "test_labels_loaded": false,
+    "validation_partition_loaded": false,
+    "evaluated_models_retrained": false
+  }
+}

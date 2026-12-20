@@ -87,7 +87,18 @@ def main() -> int:
     parser.add_argument("--split", default="scaffold_r0")
     parser.add_argument("--sample-size", type=int, default=256)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--feature-map", default="hamming")
+    parser.add_argument(
+        "--feature-map",
+        default="projected",
+        help=(
+            "The default is the corrected projected map. The summation maps "
+            "(hamming, angle, zz) sum the input features belonging to a qubit "
+            "into one rotation angle, so on a 2,048-bit fingerprint they leave "
+            "only a per-block bit count. They remain selectable so the "
+            "historical diagnostics can be reproduced; pass one explicitly "
+            "and the script prints a warning."
+        ),
+    )
     parser.add_argument("--qubits", type=int, default=8)
     parser.add_argument("--reps", type=int, default=1)
     parser.add_argument("--entanglement", default="linear")
@@ -138,6 +149,23 @@ def main() -> int:
         entanglement=args.entanglement,
     )
     print(f"feature map: {spec.label()}")
+    if spec.name in ("hamming", "angle", "zz"):
+        print(
+            "WARNING: this is a summation feature map. It adds the input "
+            f"features belonging to each of the {spec.qubits} qubits into one "
+            "rotation angle, so on a 2,048-bit fingerprint only the per-block "
+            "bit count survives. The kernel-versus-Tanimoto correlation "
+            "measured for it was 0.043 against 0.918 for the projected map at "
+            "ten qubits. This run reproduces a historical result; it is not a "
+            "statement about quantum kernels."
+        )
+    if spec.name == "projected" and spec.reps != 1:
+        print(
+            f"WARNING: reps={spec.reps} cannot change a projected fidelity "
+            "kernel. The extra layers are input-independent, so they apply the "
+            "same unitary to both arguments and the squared overlap is "
+            "invariant. The kernel matrix will match reps=1 to about 1e-15."
+        )
 
     # ------------------------------------------------------------------
     # 1. Quantum fidelity kernel on the real fingerprints.

@@ -1,0 +1,12 @@
+family,matched,classification,n_comparisons,mean_abs_difference,max_abs_difference,n_significant_after_holm
+all_classical_baselines,True,inconclusive,3,0.011911110655303434,0.0151322469156061,0
+all_classical_baselines,True,practically_equivalent,2,0.0026053685034578,0.0032476300846776,0
+all_classical_baselines,True,significant,3,0.023522527727354036,0.0258810478563932,1
+fingerprint_vs_smiles_bert,False,inconclusive,1,0.0091454972463516,0.0091454972463516,0
+fingerprint_vs_smiles_bert,False,significant,6,0.06072818988494263,0.087718915906892,6
+primary_matched,True,inconclusive,1,0.0151322469156061,0.0151322469156061,0
+primary_matched,True,practically_equivalent,1,0.0032476300846776,0.0032476300846776,0
+secondary_matched,True,inconclusive,3,0.015477806151809034,0.0171295394176828,0
+secondary_matched,True,practically_equivalent,2,0.0031549016993651,0.0032476300846776,0
+secondary_matched,True,significant,7,0.04598436644597429,0.1015824504907338,7
+unmatched_reference,False,significant,2,0.0970896106604313,0.1045275381938392,2

@@ -1,0 +1,63 @@
+{
+  "generated_at_utc": "2026-12-16T22:07:41.344644+00:00",
+  "written_by": "scripts/smiles_bert/17_novelty_stratified_analysis.py",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "n_test": 2165,
+  "novelty": {
+    "definition": "novelty(x) = 1 - max Tanimoto similarity to the TRAINING set",
+    "source": "src/qktox/novelty.py",
+    "stored_column": "data/splits/herg_karim_scaffold.json scaffold_r0.test_novelty",
+    "stored_column_is_dissimilarity": true,
+    "recomputed_from_training_smiles": true,
+    "recompute_elapsed_seconds": 10.359788100002334,
+    "max_abs_deviation_from_stored": 0.0,
+    "correlation_with_stored": 1.0,
+    "band_edges": [
+      0.0,
+      0.4,
+      0.6,
+      1.0
+    ],
+    "band_rule": "familiar <= 0.4 < intermediate <= 0.6 < novel",
+    "band_rule_source": "qktox.classical_evaluation.novelty_bin",
+    "warning": "Reading the stored column as a similarity would invert every band label and every conclusion drawn from them."
+  },
+  "band_counts": {
+    "familiar": 1416,
+    "intermediate": 458,
+    "novel": 291
+  },
+  "band_class_balance": {
+    "familiar": {
+      "n_positive": 710,
+      "positive_rate": 0.501412429378531
+    },
+    "intermediate": {
+      "n_positive": 236,
+      "positive_rate": 0.5152838427947598
+    },
+    "novel": {
+      "n_positive": 95,
+      "positive_rate": 0.32646048109965636
+    }
+  },
+  "threshold_policy": "fixed_0.50 for every model in every arm",
+  "bootstrap": {
+    "units": "scaffold groups",
+    "replicates": 2000,
+    "seed": 0,
+    "metric": "auroc"
+  },
+  "arms": [
+    "fingerprint",
+    "smiles_bert_classical",
+    "smiles_bert_quantum"
+  ],
+  "n_models": 17,
+  "trained_here": false,
+  "test_used_for_selection": false,
+  "test_used_for_threshold": false,
+  "committed_artefacts_modified": false,
+  "caveat": "The novel band has 291 molecules and a positive rate of 0.3265, against 0.5014 in the familiar band, so a per-band AUROC difference mixes a structural-novelty effect with a class-balance effect. The bands are not balanced on the label by construction and the positive rate is reported alongside every row."
+}

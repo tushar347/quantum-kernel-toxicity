@@ -1,0 +1,18 @@
+{
+  "generated_at_utc": "2026-12-16T22:26:23.417100+00:00",
+  "written_by": "scripts/smiles_bert/20_generate_figures.py",
+  "sources": {
+    "TEST_METRICS.csv": "reproduced from saved predictions to 8.9e-16",
+    "TEST_NOVELTY_STRATIFIED.csv": "novelty recomputed from training SMILES, max abs deviation 0.0",
+    "TEST_METRICS_fingerprint_arm_fixed050.csv": "reproduced from stored fingerprint probabilities at fixed 0.50"
+  },
+  "figures_written": [
+    "results\\smiles_bert_hybrid\\final_test\\figures\\15_novelty_band_auroc_by_arm.png",
+    "results\\smiles_bert_hybrid\\final_test\\figures\\16_familiar_versus_novel.png",
+    "results\\smiles_bert_hybrid\\final_test\\figures\\17_matched_quantum_versus_classical.png",
+    "results\\smiles_bert_hybrid\\final_test\\figures\\18_all_models_test_auroc.png",
+    "results\\smiles_bert_hybrid\\final_test\\figures\\19_paired_difference_forest.png"
+  ],
+  "figures_skipped": [],
+  "note": "Every figure is drawn from a file verified this session. No number is extrapolated, smoothed or invented."
+}

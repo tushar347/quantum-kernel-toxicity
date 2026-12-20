@@ -1,0 +1,634 @@
+{
+  "generated_at_utc": "2026-12-16T21:32:07.788780+00:00",
+  "purpose": "Quantify how much of the recorded training-side cross-validated AUROC came from fitting the reduction outside the folds.",
+  "cohort": "full",
+  "model_id": "DeepChem/ChemBERTa-100M-MLM",
+  "model_revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+  "pooling": "cls",
+  "embedding_checksum": "b905b039aa093176ed7335f3b3e61fe6d86ceda8247ff6f339a7f786333b8308",
+  "embedding_shape": [
+    7790,
+    768
+  ],
+  "reference_model": "logistic_regression",
+  "reference_model_parameters": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "scaler": "StandardScaler, refitted per fold in both protocols"
+  },
+  "n_folds": 3,
+  "fold_seed": 20261216,
+  "folds_identical_across_protocols": true,
+  "validation_partition_loaded": false,
+  "test_partition_loaded": false,
+  "test_labels_loaded": false,
+  "committed_artefacts_modified": false,
+  "rows": [
+    {
+      "name": "pca_4d",
+      "method": "pca",
+      "reduced_dimension": 4,
+      "original_dimension": 768,
+      "n_train": 7790,
+      "n_folds": 3,
+      "fold_seed": 20261216,
+      "reference_model": "logistic_regression",
+      "committed_reduced_train_mean_auroc": 0.6573422967385147,
+      "committed_reduced_train_std_auroc": 0.018115784199966015,
+      "committed_reduced_train_fold_aurocs": null,
+      "recorded_protocol_mean_auroc": 0.6573422967385147,
+      "recorded_protocol_std_auroc": 0.018115784199966015,
+      "recorded_protocol_fold_aurocs": [
+        0.6395239675691052,
+        0.6757415612377444,
+        0.6567613614086947
+      ],
+      "recorded_protocol_pooled_oof_auroc": 0.6567873460212478,
+      "corrected_mean_auroc": 0.6573987119649224,
+      "corrected_std_auroc": 0.016878661396631373,
+      "corrected_fold_aurocs": [
+        0.6418549381252667,
+        0.675353060849244,
+        0.6549881369202566
+      ],
+      "corrected_pooled_oof_auroc": 0.656885962561707,
+      "mean_auroc_difference_corrected_minus_recorded": 5.6415226407646735e-05,
+      "pooled_oof_difference_corrected_minus_recorded": 9.861654045917323e-05,
+      "reproduction_matches_committed": true,
+      "selection_stability": {
+        "n_folds": 0,
+        "note": "not an ANOVA reduction; there is no selected index set"
+      },
+      "corrected_fold_records": [
+        {
+          "fold": 0,
+          "training_fold": "pca_4d_cvfold0",
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_positive_train": 2573,
+          "n_positive_validation": 1288,
+          "auroc": 0.6418549381252667,
+          "selected_indices": null,
+          "explained_variance_total": 0.41590411007427924,
+          "angle_factor": 0.06564448352969039,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 1,
+          "training_fold": "pca_4d_cvfold1",
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_positive_train": 2574,
+          "n_positive_validation": 1287,
+          "auroc": 0.675353060849244,
+          "selected_indices": null,
+          "explained_variance_total": 0.41046939640741403,
+          "angle_factor": 0.05989363304823765,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 2,
+          "training_fold": "pca_4d_cvfold2",
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_positive_train": 2575,
+          "n_positive_validation": 1286,
+          "auroc": 0.6549881369202566,
+          "selected_indices": null,
+          "explained_variance_total": 0.4146200197631056,
+          "angle_factor": 0.06042056904325638,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        }
+      ]
+    },
+    {
+      "name": "pca_8d",
+      "method": "pca",
+      "reduced_dimension": 8,
+      "original_dimension": 768,
+      "n_train": 7790,
+      "n_folds": 3,
+      "fold_seed": 20261216,
+      "reference_model": "logistic_regression",
+      "committed_reduced_train_mean_auroc": 0.6704985640423254,
+      "committed_reduced_train_std_auroc": 0.010815844929868094,
+      "committed_reduced_train_fold_aurocs": null,
+      "recorded_protocol_mean_auroc": 0.6704985640423254,
+      "recorded_protocol_std_auroc": 0.010815844929868094,
+      "recorded_protocol_fold_aurocs": [
+        0.6588645630837798,
+        0.680248758874713,
+        0.672382370168483
+      ],
+      "recorded_protocol_pooled_oof_auroc": 0.6692386730564384,
+      "corrected_mean_auroc": 0.6687646581958697,
+      "corrected_std_auroc": 0.010844096100127407,
+      "corrected_fold_aurocs": [
+        0.6571932340808877,
+        0.6786941641903474,
+        0.670406576316374
+      ],
+      "corrected_pooled_oof_auroc": 0.6684434783187647,
+      "mean_auroc_difference_corrected_minus_recorded": -0.0017339058464557189,
+      "pooled_oof_difference_corrected_minus_recorded": -0.0007951947376736435,
+      "reproduction_matches_committed": true,
+      "selection_stability": {
+        "n_folds": 0,
+        "note": "not an ANOVA reduction; there is no selected index set"
+      },
+      "corrected_fold_records": [
+        {
+          "fold": 0,
+          "training_fold": "pca_8d_cvfold0",
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_positive_train": 2573,
+          "n_positive_validation": 1288,
+          "auroc": 0.6571932340808877,
+          "selected_indices": null,
+          "explained_variance_total": 0.5620933033679989,
+          "angle_factor": 0.06564448352969039,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 1,
+          "training_fold": "pca_8d_cvfold1",
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_positive_train": 2574,
+          "n_positive_validation": 1287,
+          "auroc": 0.6786941641903474,
+          "selected_indices": null,
+          "explained_variance_total": 0.5598155643698187,
+          "angle_factor": 0.05989363304823765,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 2,
+          "training_fold": "pca_8d_cvfold2",
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_positive_train": 2575,
+          "n_positive_validation": 1286,
+          "auroc": 0.670406576316374,
+          "selected_indices": null,
+          "explained_variance_total": 0.5627225166523242,
+          "angle_factor": 0.06042056904325638,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        }
+      ]
+    },
+    {
+      "name": "anova_4d",
+      "method": "anova",
+      "reduced_dimension": 4,
+      "original_dimension": 768,
+      "n_train": 7790,
+      "n_folds": 3,
+      "fold_seed": 20261216,
+      "reference_model": "logistic_regression",
+      "committed_reduced_train_mean_auroc": 0.662748335258157,
+      "committed_reduced_train_std_auroc": 0.01692808155501113,
+      "committed_reduced_train_fold_aurocs": null,
+      "recorded_protocol_mean_auroc": 0.662748335258157,
+      "recorded_protocol_std_auroc": 0.01692808155501113,
+      "recorded_protocol_fold_aurocs": [
+        0.6461405338770092,
+        0.6799794776894013,
+        0.6621249942080607
+      ],
+      "recorded_protocol_pooled_oof_auroc": 0.6622492257513892,
+      "corrected_mean_auroc": 0.6549762262041031,
+      "corrected_std_auroc": 0.026878596351320796,
+      "corrected_fold_aurocs": [
+        0.6252459579915604,
+        0.6775577264126883,
+        0.6621249942080607
+      ],
+      "corrected_pooled_oof_auroc": 0.6544972801017597,
+      "mean_auroc_difference_corrected_minus_recorded": -0.0077721090540538995,
+      "pooled_oof_difference_corrected_minus_recorded": -0.007751945649629555,
+      "reproduction_matches_committed": true,
+      "selection_stability": {
+        "n_folds": 3,
+        "selected_per_fold": [
+          [
+            117,
+            194,
+            689,
+            723
+          ],
+          [
+            132,
+            194,
+            216,
+            394
+          ],
+          [
+            117,
+            194,
+            394,
+            723
+          ]
+        ],
+        "n_distinct_indices": 7,
+        "n_common_to_every_fold": 1,
+        "common_to_every_fold": [
+          194
+        ],
+        "size_min": 4,
+        "size_max": 4,
+        "pairwise_jaccard_min": 0.14285714285714285,
+        "pairwise_jaccard_mean": 0.35873015873015873,
+        "fully_stable": false,
+        "committed_selected_indices": [
+          117,
+          194,
+          394,
+          723
+        ],
+        "per_fold_overlap_with_committed": [
+          3,
+          2,
+          4
+        ]
+      },
+      "corrected_fold_records": [
+        {
+          "fold": 0,
+          "training_fold": "anova_4d_cvfold0",
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_positive_train": 2573,
+          "n_positive_validation": 1288,
+          "auroc": 0.6252459579915604,
+          "selected_indices": [
+            117,
+            194,
+            689,
+            723
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.42221483130216714,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 1,
+          "training_fold": "anova_4d_cvfold1",
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_positive_train": 2574,
+          "n_positive_validation": 1287,
+          "auroc": 0.6775577264126883,
+          "selected_indices": [
+            132,
+            194,
+            216,
+            394
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.3830645699190816,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 2,
+          "training_fold": "anova_4d_cvfold2",
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_positive_train": 2575,
+          "n_positive_validation": 1286,
+          "auroc": 0.6621249942080607,
+          "selected_indices": [
+            117,
+            194,
+            394,
+            723
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.3775875878665398,
+          "input_dim": 768,
+          "output_dim": 4,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        }
+      ]
+    },
+    {
+      "name": "anova_8d",
+      "method": "anova",
+      "reduced_dimension": 8,
+      "original_dimension": 768,
+      "n_train": 7790,
+      "n_folds": 3,
+      "fold_seed": 20261216,
+      "reference_model": "logistic_regression",
+      "committed_reduced_train_mean_auroc": 0.6691292408234814,
+      "committed_reduced_train_std_auroc": 0.012448005523013306,
+      "committed_reduced_train_fold_aurocs": null,
+      "recorded_protocol_mean_auroc": 0.6691292408234814,
+      "recorded_protocol_std_auroc": 0.012448005523013306,
+      "recorded_protocol_fold_aurocs": [
+        0.6551467450571332,
+        0.6790049645011477,
+        0.6732360129121633
+      ],
+      "recorded_protocol_pooled_oof_auroc": 0.6687297695187744,
+      "corrected_mean_auroc": 0.6638293477178542,
+      "corrected_std_auroc": 0.015427496633949822,
+      "corrected_fold_aurocs": [
+        0.6462472144516619,
+        0.6751021667052202,
+        0.6701386619966805
+      ],
+      "corrected_pooled_oof_auroc": 0.663498742144708,
+      "mean_auroc_difference_corrected_minus_recorded": -0.005299893105627174,
+      "pooled_oof_difference_corrected_minus_recorded": -0.005231027374066333,
+      "reproduction_matches_committed": true,
+      "selection_stability": {
+        "n_folds": 3,
+        "selected_per_fold": [
+          [
+            117,
+            132,
+            194,
+            216,
+            392,
+            394,
+            689,
+            723
+          ],
+          [
+            117,
+            132,
+            194,
+            216,
+            330,
+            394,
+            560,
+            742
+          ],
+          [
+            117,
+            132,
+            194,
+            216,
+            330,
+            394,
+            666,
+            723
+          ]
+        ],
+        "n_distinct_indices": 12,
+        "n_common_to_every_fold": 5,
+        "common_to_every_fold": [
+          117,
+          132,
+          194,
+          216,
+          394
+        ],
+        "size_min": 8,
+        "size_max": 8,
+        "pairwise_jaccard_min": 0.45454545454545453,
+        "pairwise_jaccard_mean": 0.5515151515151514,
+        "fully_stable": false,
+        "committed_selected_indices": [
+          117,
+          132,
+          194,
+          216,
+          330,
+          392,
+          394,
+          723
+        ],
+        "per_fold_overlap_with_committed": [
+          7,
+          6,
+          7
+        ]
+      },
+      "corrected_fold_records": [
+        {
+          "fold": 0,
+          "training_fold": "anova_8d_cvfold0",
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_positive_train": 2573,
+          "n_positive_validation": 1288,
+          "auroc": 0.6462472144516619,
+          "selected_indices": [
+            117,
+            132,
+            194,
+            216,
+            392,
+            394,
+            689,
+            723
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.420580169878659,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 1,
+          "training_fold": "anova_8d_cvfold1",
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_positive_train": 2574,
+          "n_positive_validation": 1287,
+          "auroc": 0.6751021667052202,
+          "selected_indices": [
+            117,
+            132,
+            194,
+            216,
+            330,
+            394,
+            560,
+            742
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.3830645699190816,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 2,
+          "training_fold": "anova_8d_cvfold2",
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_positive_train": 2575,
+          "n_positive_validation": 1286,
+          "auroc": 0.6701386619966805,
+          "selected_indices": [
+            117,
+            132,
+            194,
+            216,
+            330,
+            394,
+            666,
+            723
+          ],
+          "explained_variance_total": null,
+          "angle_factor": 0.3775875878665398,
+          "input_dim": 768,
+          "output_dim": 8,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        }
+      ]
+    },
+    {
+      "name": "pca_16d",
+      "method": "pca",
+      "reduced_dimension": 16,
+      "original_dimension": 768,
+      "n_train": 7790,
+      "n_folds": 3,
+      "fold_seed": 20261216,
+      "reference_model": "logistic_regression",
+      "committed_reduced_train_mean_auroc": 0.6809131248235545,
+      "committed_reduced_train_std_auroc": 0.007536005531574292,
+      "committed_reduced_train_fold_aurocs": null,
+      "recorded_protocol_mean_auroc": 0.6809131248235545,
+      "recorded_protocol_std_auroc": 0.007536005531574292,
+      "recorded_protocol_fold_aurocs": [
+        0.6734116447773932,
+        0.688483187719829,
+        0.6808445419734415
+      ],
+      "recorded_protocol_pooled_oof_auroc": 0.678948183402243,
+      "corrected_mean_auroc": 0.6809462494755847,
+      "corrected_std_auroc": 0.007936706939923308,
+      "corrected_fold_aurocs": [
+        0.6732071736759756,
+        0.6890668279981257,
+        0.6805647467526528
+      ],
+      "corrected_pooled_oof_auroc": 0.6789646634390843,
+      "mean_auroc_difference_corrected_minus_recorded": 3.3124652030203094e-05,
+      "pooled_oof_difference_corrected_minus_recorded": 1.6480036841293177e-05,
+      "reproduction_matches_committed": true,
+      "selection_stability": {
+        "n_folds": 0,
+        "note": "not an ANOVA reduction; there is no selected index set"
+      },
+      "corrected_fold_records": [
+        {
+          "fold": 0,
+          "training_fold": "pca_16d_cvfold0",
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_positive_train": 2573,
+          "n_positive_validation": 1288,
+          "auroc": 0.6732071736759756,
+          "selected_indices": null,
+          "explained_variance_total": 0.7005868731404563,
+          "angle_factor": null,
+          "input_dim": 768,
+          "output_dim": 16,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 1,
+          "training_fold": "pca_16d_cvfold1",
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_positive_train": 2574,
+          "n_positive_validation": 1287,
+          "auroc": 0.6890668279981257,
+          "selected_indices": null,
+          "explained_variance_total": 0.7011309323006987,
+          "angle_factor": null,
+          "input_dim": 768,
+          "output_dim": 16,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        },
+        {
+          "fold": 2,
+          "training_fold": "pca_16d_cvfold2",
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_positive_train": 2575,
+          "n_positive_validation": 1286,
+          "auroc": 0.6805647467526528,
+          "selected_indices": null,
+          "explained_variance_total": 0.7039657660550901,
+          "angle_factor": null,
+          "input_dim": 768,
+          "output_dim": 16,
+          "groups_disjoint": true,
+          "held_out_rows_excluded_from_fit": true
+        }
+      ]
+    }
+  ],
+  "selection_effect": {
+    "metric": "pooled training-side out-of-fold AUROC",
+    "recorded_order": [
+      "pca_16d",
+      "pca_8d",
+      "anova_8d",
+      "anova_4d",
+      "pca_4d"
+    ],
+    "corrected_order": [
+      "pca_16d",
+      "pca_8d",
+      "anova_8d",
+      "pca_4d",
+      "anova_4d"
+    ],
+    "recorded_best": "pca_16d",
+    "corrected_best": "pca_16d",
+    "order_changed": true,
+    "note": "This is the classical reference classifier's ranking of the five reduced representations, not the quantum configuration ranking. It is reported because the quantum arm consumes the same reduced matrices, so a change here is a change in the input the circuit receives."
+  },
+  "scientific_conclusion": {
+    "mean_fold_auroc_shift_min": -0.0077721090540538995,
+    "mean_fold_auroc_shift_max": 5.6415226407646735e-05,
+    "mean_fold_auroc_shift_mean": -0.0029432736255397885,
+    "pooled_oof_shift_min": -0.007751945649629555,
+    "pooled_oof_shift_max": 9.861654045917323e-05,
+    "pooled_oof_shift_mean": -0.002732614236813813,
+    "every_representation_optimistic_under_recorded_protocol": false,
+    "note": "A negative shift means the recorded protocol was optimistic. A shift of zero would mean the reduction leaked nothing, which would be surprising for a 768-to-4 selection made on the same rows that were scored."
+  },
+  "caveat": "Both protocols are training-side estimates. Neither is a test result and neither may be described as one. The corrected number is the honest training-side estimate; the recorded number is what the committed artefact contains and what the quantum configuration was ranked on."
+}

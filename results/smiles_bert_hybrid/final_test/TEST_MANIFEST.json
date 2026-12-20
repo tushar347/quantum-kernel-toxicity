@@ -1,0 +1,470 @@
+{
+  "generated_at_utc": "2026-12-16T21:52:09.207611+00:00",
+  "written_by": "scripts/smiles_bert/15_evaluate_frozen_test.py",
+  "protocol_frozen_at_utc": "2026-12-16T21:38:05.885459+00:00",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "n_test": 2165,
+  "n_test_positive": 1041,
+  "n_test_negative": 1124,
+  "n_test_scaffold_groups": 1186,
+  "test_embedding_checksum": "5cf75a210f21e938e7fe7d620486353b489c4f67ab90eef50040e2a50486d4ca",
+  "test_embedding_cache_digest": "9735ebc575427c88",
+  "verified_frozen_inputs": {
+    "data/processed/herg_karim.csv": "33d946db181de43fb37cb0c6f64864684587c035b68ef32338e6ce3d5fc1f32c",
+    "data/splits/herg_karim_scaffold.json": "9445819e21204de914fad5252a6a5db8c6c0d83c17e29c455cbed6ce85335ba3",
+    "results/smiles_bert_hybrid/SMILES_BERT_MODEL_SELECTION.json": "9acdae7dc948d092203b35c192aa33c23ed675b67c0352546ad426e639c63160",
+    "results/smiles_bert_hybrid/SMILES_BERT_FEATURE_ANALYSIS_full.json": "514d44c2f25fb65afd639bf48c5cf0d6e7a803dc51f3342a43cef7e85122a1f4",
+    "results/smiles_bert_hybrid/features/full_anova_4d_projection.json": "b9db7828801be6f6a663afed9a9d848d33ad80386f3d1044a996977ef9804753",
+    "results/smiles_bert_hybrid/features/full_anova_8d_projection.json": "b0213efe8fbbfb360bb9b45145c496b749428f4f1c71ef76d8cd89c57ba76158",
+    "results/smiles_bert_hybrid/features/full_pca_4d_projection.json": "f1a5d3bf3ab2fd5b8b2439ef200a181f51def43878c0c92271a60ede6235d00f",
+    "results/smiles_bert_hybrid/features/full_pca_8d_projection.json": "68249e802ca8ce4777773342183ae3cb8fcdf79ac5f19c8bab721362ec36dc16",
+    "results/smiles_bert_hybrid/features/full_pca_16d_projection.json": "7ac7a934cf69798e287248b8411872b7bacb3b4d0218c0e0cc198e5478da868a",
+    "results/smiles_bert_hybrid/features/full_anova_4d.npz": "6a9e5f5d4fc619787fcd69e5e69c257e02347468043c17f162ddc95e5334346d",
+    "results/smiles_bert_hybrid/features/full_anova_8d.npz": "ef67502195d26ac48465e9b835a0eaa90638b367c64bfa2ea151918a53230197",
+    "results/smiles_bert_hybrid/features/full_pca_4d.npz": "7a628b3ccc69de98ace8b127ac6da9d073f7675d4dd87bb8462ea7d4125dc67c",
+    "results/smiles_bert_hybrid/features/full_pca_8d.npz": "937a658dcb8480397e9d8d33127cfbf844dd6a8cf07b944d1034640b55e252f3",
+    "results/smiles_bert_hybrid/features/full_pca_16d.npz": "9fc5d7e0f007ab725614d618daa90675bbf65d10f50e3d5dadcd3ec2548d3439",
+    "results/smiles_bert_hybrid/SMILES_BERT_CLASSICAL_RESULTS_full.csv": "e2c0b852d130723ec094ef3e03d3a0428d01e7fa4fd6309b655d485d7aa65473",
+    "results/smiles_bert_hybrid/SMILES_BERT_QUANTUM_RESULTS_full.csv": "5a8419db221015bc120e873362e2d9ffa3c4d067de3c82a8cffba49e8f4bc301",
+    "results/smiles_bert_hybrid/SMILES_BERT_QUANTUM_RESULTS_full_sigmoid.csv": "0ab10d93117bdc606e8402d3393cbc2581376c8288d6564fdc86811a26d1130a",
+    "results/smiles_bert_hybrid/methodology_audit/REDUCTION_CV_LEAKAGE_AUDIT_full.json": "6a8f2e2a0c1a7650aaa41c7fe2ac70851b942711d759dce8b1e517faa11c3673"
+  },
+  "threshold_policy": {
+    "primary": {
+      "policy": "fixed_0.50",
+      "threshold": 0.5,
+      "applies_to": "every model in every arm",
+      "why": "One threshold for every model is the only way the threshold-dependent metrics are comparable across arms. 0.50 is fixed in advance and reads no label of any kind."
+    },
+    "secondary": {
+      "policy": "training_side_oof_selected",
+      "metric": "positive_f1",
+      "applies_to": "every model that has stored out-of-fold predictions",
+      "why": "Already recorded per run, costs nothing to carry, and keeps the existing validation tables interpretable. It never replaces the primary.",
+      "selected_on": "training-side scaffold-grouped out-of-fold predictions"
+    },
+    "validation_selected_threshold_used": false,
+    "note_on_fingerprint_arm": "The existing fingerprint-arm test table used a validation-selected threshold (for example 0.453333 for random_forest_combined). That table is left intact. Its molecule-level predictions are recomputed at 0.50 so the cross-arm comparison uses one policy."
+  },
+  "representations": {
+    "pca_4d": {
+      "method": "pca",
+      "reduced_dimension": 4,
+      "loaded_not_refitted": true,
+      "selected_indices": null,
+      "angle_scale": 1.5707963267948966,
+      "angle_factor": 0.061639145860486126,
+      "train_reproduction_deviation": 0.0,
+      "validation_reproduction_deviation": 0.0
+    },
+    "pca_8d": {
+      "method": "pca",
+      "reduced_dimension": 8,
+      "loaded_not_refitted": true,
+      "selected_indices": null,
+      "angle_scale": 1.5707963267948966,
+      "angle_factor": 0.061639145860486126,
+      "train_reproduction_deviation": 0.0,
+      "validation_reproduction_deviation": 0.0
+    },
+    "anova_4d": {
+      "method": "anova",
+      "reduced_dimension": 4,
+      "loaded_not_refitted": true,
+      "selected_indices": [
+        117,
+        194,
+        394,
+        723
+      ],
+      "angle_scale": 1.5707963267948966,
+      "angle_factor": 0.3730011374115541,
+      "train_reproduction_deviation": 0.0,
+      "validation_reproduction_deviation": 0.0
+    },
+    "anova_8d": {
+      "method": "anova",
+      "reduced_dimension": 8,
+      "loaded_not_refitted": true,
+      "selected_indices": [
+        117,
+        132,
+        194,
+        216,
+        330,
+        392,
+        394,
+        723
+      ],
+      "angle_scale": 1.5707963267948966,
+      "angle_factor": 0.3730011374115541,
+      "train_reproduction_deviation": 0.0,
+      "validation_reproduction_deviation": 0.0
+    },
+    "pca_16d": {
+      "method": "pca",
+      "reduced_dimension": 16,
+      "loaded_not_refitted": true,
+      "selected_indices": null,
+      "angle_scale": null,
+      "angle_factor": 1.0,
+      "train_reproduction_deviation": 0.0,
+      "validation_reproduction_deviation": 0.0
+    }
+  },
+  "classical_runs": 24,
+  "quantum_runs": 12,
+  "reproduction_gate": {
+    "tolerance": 1e-09,
+    "what": "Every model was refitted on the training rows only and its validation predictions were compared with the committed validation predictions. A model that could not reproduce its own recorded validation prediction was refused, not scored.",
+    "n_models_checked": 36,
+    "n_models_reproduced": 36,
+    "max_abs_deviation": 1.1102230246251565e-16,
+    "rows": [
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_cls_768d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_cls_768d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_cls_768d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_cls_768d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_4d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_4d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_4d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_4d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_8d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_8d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_8d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_8d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_4d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_4d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_4d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_4d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_8d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_8d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_8d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_anova_8d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_16d",
+        "model": "logistic_regression",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_16d",
+        "model": "random_forest",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_16d",
+        "model": "lightgbm",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "classical",
+        "representation": "smiles_bert_pca_16d",
+        "model": "mlp",
+        "readout": null,
+        "seed": 20261216,
+        "max_abs_validation_deviation": 1.1102230246251565e-16,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261201",
+        "readout": "overlap",
+        "seed": 20261201,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261202",
+        "readout": "overlap",
+        "seed": 20261202,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261203",
+        "readout": "overlap",
+        "seed": 20261203,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261201",
+        "readout": "sigmoid",
+        "seed": 20261201,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261202",
+        "readout": "sigmoid",
+        "seed": 20261202,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_4d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261203",
+        "readout": "sigmoid",
+        "seed": 20261203,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261201",
+        "readout": "overlap",
+        "seed": 20261201,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261202",
+        "readout": "overlap",
+        "seed": 20261202,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_overlap_lr0.1_s20261203",
+        "readout": "overlap",
+        "seed": 20261203,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261201",
+        "readout": "sigmoid",
+        "seed": 20261201,
+        "max_abs_validation_deviation": 5.551115123125783e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261202",
+        "readout": "sigmoid",
+        "seed": 20261202,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      },
+      {
+        "arm": "quantum",
+        "representation": "smiles_bert_anova_8d",
+        "model": "vqc_q4_l2_multi_projected_p4_sigmoid_lr0.1_s20261203",
+        "readout": "sigmoid",
+        "seed": 20261203,
+        "max_abs_validation_deviation": 8.326672684688674e-17,
+        "reproduced": true
+      }
+    ]
+  },
+  "test_partition_loaded": true,
+  "test_labels_loaded": true,
+  "test_labels_used_for": "scoring only",
+  "test_used_for_selection": false,
+  "test_used_for_tuning": false,
+  "test_used_for_threshold": false,
+  "preprocessing_refitted_on_test": false,
+  "validation_used_for_fitting": false,
+  "validation_used_for_early_stopping": false,
+  "validation_used_for_threshold": false,
+  "committed_artefacts_modified": false,
+  "files_written": [
+    "TEST_PREDICTIONS_classical.csv",
+    "TEST_PREDICTIONS_quantum.csv",
+    "TEST_METRICS.csv",
+    "TEST_CONFUSION_MATRICES.csv",
+    "TEST_MANIFEST.json"
+  ],
+  "caveat": "These are test-partition numbers for the frozen configurations. The validation numbers in the same table are labelled validation_* and are never a test result. Neither is a claim of quantum advantage."
+}

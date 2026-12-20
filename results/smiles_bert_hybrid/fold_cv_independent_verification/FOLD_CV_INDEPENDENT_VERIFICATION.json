@@ -1,0 +1,733 @@
+{
+  "generated_at_utc": "2026-12-17T05:53:49.935237+00:00",
+  "written_by": "scripts/smiles_bert/22_verify_fold_cv_independently.py",
+  "purpose": "Independently verify that the corrected cross-validation fits the scaler, the PCA and the ANOVA selector inside each training fold on that fold's rows and labels only, that it reproduces the audit's metrics, and what the correction does to model selection.",
+  "independence": "The reduction is re-implemented here from scikit-learn primitives and the classifier is rebuilt here. Neither qktox.smiles_bert.fold_cv nor qktox.smiles_bert.projection is imported, so agreement is evidence rather than tautology.",
+  "cohort": "full",
+  "model_id": "DeepChem/ChemBERTa-100M-MLM",
+  "model_revision": "f5c45f44d3061f0346888f5c09db17ec1146d29d",
+  "pooling": "cls",
+  "embedding_checksum": "b905b039aa093176ed7335f3b3e61fe6d86ceda8247ff6f339a7f786333b8308",
+  "embedding_checksum_matches_audit": true,
+  "n_train": 7790,
+  "n_folds": 3,
+  "fold_seed": 20261216,
+  "partition_check": {
+    "n_train_rows_in_split": 7790,
+    "n_rows_loaded_as_training": 7790,
+    "train_rows_are_exactly_the_split_train": true,
+    "validation_rows_in_training": 0,
+    "test_rows_in_training": 0,
+    "test_rows_in_validation": 0
+  },
+  "reproduction": [
+    {
+      "representation": "pca_4d",
+      "method": "pca",
+      "reduced_dimension": 4,
+      "fold_aurocs_independent": [
+        0.6418549381252667,
+        0.675353060849244,
+        0.6549881369202566
+      ],
+      "fold_aurocs_audit": [
+        0.6418549381252667,
+        0.675353060849244,
+        0.6549881369202566
+      ],
+      "max_fold_auroc_abs_delta": 0.0,
+      "mean_fold_auroc_independent": 0.6573987119649224,
+      "mean_fold_auroc_audit": 0.6573987119649224,
+      "mean_fold_auroc_abs_delta": 0.0,
+      "pooled_oof_auroc_independent": 0.656885962561707,
+      "pooled_oof_auroc_audit": 0.656885962561707,
+      "pooled_oof_auroc_abs_delta": 0.0,
+      "all_folds_scaffold_disjoint": true,
+      "all_selected_indices_match_audit": true,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6418549381252667,
+          "auroc_audit": 0.6418549381252667,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 1,
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.675353060849244,
+          "auroc_audit": 0.675353060849244,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 2,
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6549881369202566,
+          "auroc_audit": 0.6549881369202566,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        }
+      ]
+    },
+    {
+      "representation": "pca_8d",
+      "method": "pca",
+      "reduced_dimension": 8,
+      "fold_aurocs_independent": [
+        0.6571932340808877,
+        0.6786941641903474,
+        0.670406576316374
+      ],
+      "fold_aurocs_audit": [
+        0.6571932340808877,
+        0.6786941641903474,
+        0.670406576316374
+      ],
+      "max_fold_auroc_abs_delta": 0.0,
+      "mean_fold_auroc_independent": 0.6687646581958697,
+      "mean_fold_auroc_audit": 0.6687646581958697,
+      "mean_fold_auroc_abs_delta": 0.0,
+      "pooled_oof_auroc_independent": 0.6684434783187647,
+      "pooled_oof_auroc_audit": 0.6684434783187647,
+      "pooled_oof_auroc_abs_delta": 0.0,
+      "all_folds_scaffold_disjoint": true,
+      "all_selected_indices_match_audit": true,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6571932340808877,
+          "auroc_audit": 0.6571932340808877,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 1,
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6786941641903474,
+          "auroc_audit": 0.6786941641903474,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 2,
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.670406576316374,
+          "auroc_audit": 0.670406576316374,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        }
+      ]
+    },
+    {
+      "representation": "anova_4d",
+      "method": "anova",
+      "reduced_dimension": 4,
+      "fold_aurocs_independent": [
+        0.6252459579915604,
+        0.6775577264126883,
+        0.6621249942080607
+      ],
+      "fold_aurocs_audit": [
+        0.6252459579915604,
+        0.6775577264126883,
+        0.6621249942080607
+      ],
+      "max_fold_auroc_abs_delta": 0.0,
+      "mean_fold_auroc_independent": 0.6549762262041031,
+      "mean_fold_auroc_audit": 0.6549762262041031,
+      "mean_fold_auroc_abs_delta": 0.0,
+      "pooled_oof_auroc_independent": 0.6544972801017597,
+      "pooled_oof_auroc_audit": 0.6544972801017597,
+      "pooled_oof_auroc_abs_delta": 0.0,
+      "all_folds_scaffold_disjoint": true,
+      "all_selected_indices_match_audit": true,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6252459579915604,
+          "auroc_audit": 0.6252459579915604,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        },
+        {
+          "fold": 1,
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6775577264126883,
+          "auroc_audit": 0.6775577264126883,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        },
+        {
+          "fold": 2,
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6621249942080607,
+          "auroc_audit": 0.6621249942080607,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        }
+      ]
+    },
+    {
+      "representation": "anova_8d",
+      "method": "anova",
+      "reduced_dimension": 8,
+      "fold_aurocs_independent": [
+        0.6462472144516619,
+        0.6751021667052202,
+        0.6701386619966805
+      ],
+      "fold_aurocs_audit": [
+        0.6462472144516619,
+        0.6751021667052202,
+        0.6701386619966805
+      ],
+      "max_fold_auroc_abs_delta": 0.0,
+      "mean_fold_auroc_independent": 0.6638293477178542,
+      "mean_fold_auroc_audit": 0.6638293477178542,
+      "mean_fold_auroc_abs_delta": 0.0,
+      "pooled_oof_auroc_independent": 0.663498742144708,
+      "pooled_oof_auroc_audit": 0.663498742144708,
+      "pooled_oof_auroc_abs_delta": 0.0,
+      "all_folds_scaffold_disjoint": true,
+      "all_selected_indices_match_audit": true,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6462472144516619,
+          "auroc_audit": 0.6462472144516619,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        },
+        {
+          "fold": 1,
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6751021667052202,
+          "auroc_audit": 0.6751021667052202,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        },
+        {
+          "fold": 2,
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6701386619966805,
+          "auroc_audit": 0.6701386619966805,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": true
+        }
+      ]
+    },
+    {
+      "representation": "pca_16d",
+      "method": "pca",
+      "reduced_dimension": 16,
+      "fold_aurocs_independent": [
+        0.6732071736759756,
+        0.6890668279981257,
+        0.6805647467526528
+      ],
+      "fold_aurocs_audit": [
+        0.6732071736759756,
+        0.6890668279981257,
+        0.6805647467526528
+      ],
+      "max_fold_auroc_abs_delta": 0.0,
+      "mean_fold_auroc_independent": 0.6809462494755847,
+      "mean_fold_auroc_audit": 0.6809462494755847,
+      "mean_fold_auroc_abs_delta": 0.0,
+      "pooled_oof_auroc_independent": 0.6789646634390843,
+      "pooled_oof_auroc_audit": 0.6789646634390843,
+      "pooled_oof_auroc_abs_delta": 0.0,
+      "all_folds_scaffold_disjoint": true,
+      "all_selected_indices_match_audit": true,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 5192,
+          "n_validation": 2598,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6732071736759756,
+          "auroc_audit": 0.6732071736759756,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 1,
+          "n_train": 5193,
+          "n_validation": 2597,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6890668279981257,
+          "auroc_audit": 0.6890668279981257,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        },
+        {
+          "fold": 2,
+          "n_train": 5195,
+          "n_validation": 2595,
+          "n_train_matches_audit": true,
+          "n_validation_matches_audit": true,
+          "groups_disjoint": true,
+          "auroc_independent": 0.6805647467526528,
+          "auroc_audit": 0.6805647467526528,
+          "auroc_abs_delta": 0.0,
+          "selected_indices_match_audit": null
+        }
+      ]
+    }
+  ],
+  "perturbation": [
+    {
+      "representation": "pca_4d",
+      "fold": 0,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_4d",
+      "fold": 1,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_4d",
+      "fold": 2,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 0,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 1,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 2,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 0,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 1,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 2,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 0,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 1,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 2,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 0,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 1,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 2,
+      "held_out_offset": 1000.0,
+      "scaler_mean_max_abs_delta": 0.0,
+      "scaler_scale_max_abs_delta": 0.0,
+      "reducer_parameter_max_abs_delta": 0.0,
+      "training_row_prediction_max_abs_delta": 0.0,
+      "held_out_rows_excluded_from_fit": true
+    }
+  ],
+  "endpoint_selection": {
+    "metric": "pooled training-side out-of-fold AUROC",
+    "recorded_source": "results\\smiles_bert_hybrid\\predictions\\classical_oof_predictions_full.csv",
+    "note": "The recorded values come from matrices whose reduction was fitted on all 7,790 training rows. The corrected values refit the reduction inside every fold.",
+    "per_model": [
+      {
+        "representation": "smiles_bert_pca_4d",
+        "model": "logistic_regression",
+        "recorded_pooled_oof_auroc": 0.6567873460212478,
+        "corrected_pooled_oof_auroc": 0.656885962561707,
+        "shift_corrected_minus_recorded": 9.861654045917323e-05,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_4d",
+        "model": "random_forest",
+        "recorded_pooled_oof_auroc": 0.644631341246256,
+        "corrected_pooled_oof_auroc": 0.6432826150311515,
+        "shift_corrected_minus_recorded": -0.001348726215104512,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_4d",
+        "model": "lightgbm",
+        "recorded_pooled_oof_auroc": 0.6454700103211175,
+        "corrected_pooled_oof_auroc": 0.6461627981098584,
+        "shift_corrected_minus_recorded": 0.0006927877887409339,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_4d",
+        "model": "mlp",
+        "recorded_pooled_oof_auroc": 0.6634923478904136,
+        "corrected_pooled_oof_auroc": 0.6631712508525948,
+        "shift_corrected_minus_recorded": -0.00032109703781879606,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_8d",
+        "model": "logistic_regression",
+        "recorded_pooled_oof_auroc": 0.6692386730564384,
+        "corrected_pooled_oof_auroc": 0.6684434783187647,
+        "shift_corrected_minus_recorded": -0.0007951947376736435,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_8d",
+        "model": "random_forest",
+        "recorded_pooled_oof_auroc": 0.6799359968105196,
+        "corrected_pooled_oof_auroc": 0.6767343211731096,
+        "shift_corrected_minus_recorded": -0.0032016756374100286,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_8d",
+        "model": "lightgbm",
+        "recorded_pooled_oof_auroc": 0.6690192248858576,
+        "corrected_pooled_oof_auroc": 0.6688890325948103,
+        "shift_corrected_minus_recorded": -0.00013019229104738184,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_8d",
+        "model": "mlp",
+        "recorded_pooled_oof_auroc": 0.6751221780491314,
+        "corrected_pooled_oof_auroc": 0.6748288333933536,
+        "shift_corrected_minus_recorded": -0.0002933446557777941,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_anova_4d",
+        "model": "logistic_regression",
+        "recorded_pooled_oof_auroc": 0.6622492257513892,
+        "corrected_pooled_oof_auroc": 0.6544972801017597,
+        "shift_corrected_minus_recorded": -0.007751945649629555,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_4d",
+        "model": "random_forest",
+        "recorded_pooled_oof_auroc": 0.6428905219946197,
+        "corrected_pooled_oof_auroc": 0.6319908893082729,
+        "shift_corrected_minus_recorded": -0.01089963268634686,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_4d",
+        "model": "lightgbm",
+        "recorded_pooled_oof_auroc": 0.6484607085268832,
+        "corrected_pooled_oof_auroc": 0.6395676521662779,
+        "shift_corrected_minus_recorded": -0.008893056360605334,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_4d",
+        "model": "mlp",
+        "recorded_pooled_oof_auroc": 0.6610895585189298,
+        "corrected_pooled_oof_auroc": 0.6542132961069077,
+        "shift_corrected_minus_recorded": -0.006876262412022105,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_8d",
+        "model": "logistic_regression",
+        "recorded_pooled_oof_auroc": 0.6687297695187744,
+        "corrected_pooled_oof_auroc": 0.663498742144708,
+        "shift_corrected_minus_recorded": -0.005231027374066333,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_8d",
+        "model": "random_forest",
+        "recorded_pooled_oof_auroc": 0.6728449006382322,
+        "corrected_pooled_oof_auroc": 0.665256634714512,
+        "shift_corrected_minus_recorded": -0.007588265923720194,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_8d",
+        "model": "lightgbm",
+        "recorded_pooled_oof_auroc": 0.6644015185628829,
+        "corrected_pooled_oof_auroc": 0.6589934626330655,
+        "shift_corrected_minus_recorded": -0.0054080559298174125,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_anova_8d",
+        "model": "mlp",
+        "recorded_pooled_oof_auroc": 0.67382117802072,
+        "corrected_pooled_oof_auroc": 0.6704886508907888,
+        "shift_corrected_minus_recorded": -0.003332527129931151,
+        "used_as_matched_endpoint": true
+      },
+      {
+        "representation": "smiles_bert_pca_16d",
+        "model": "logistic_regression",
+        "recorded_pooled_oof_auroc": 0.678948183402243,
+        "corrected_pooled_oof_auroc": 0.6789646634390843,
+        "shift_corrected_minus_recorded": 1.6480036841293177e-05,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_16d",
+        "model": "random_forest",
+        "recorded_pooled_oof_auroc": 0.7051292928106366,
+        "corrected_pooled_oof_auroc": 0.708464390826315,
+        "shift_corrected_minus_recorded": 0.0033350980156783283,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_16d",
+        "model": "lightgbm",
+        "recorded_pooled_oof_auroc": 0.6903046427098348,
+        "corrected_pooled_oof_auroc": 0.6965272409405777,
+        "shift_corrected_minus_recorded": 0.006222598230742893,
+        "used_as_matched_endpoint": false
+      },
+      {
+        "representation": "smiles_bert_pca_16d",
+        "model": "mlp",
+        "recorded_pooled_oof_auroc": 0.6874533326556742,
+        "corrected_pooled_oof_auroc": 0.6906726089724309,
+        "shift_corrected_minus_recorded": 0.0032192763167566696,
+        "used_as_matched_endpoint": false
+      }
+    ],
+    "selection_effect": [
+      {
+        "representation": "smiles_bert_anova_4d",
+        "recorded_best_model": "logistic_regression",
+        "corrected_best_model": "logistic_regression",
+        "selection_changes": false,
+        "recorded_margin": 0.001159667232459416,
+        "corrected_margin": 0.00028398399485196624
+      },
+      {
+        "representation": "smiles_bert_anova_8d",
+        "recorded_best_model": "mlp",
+        "corrected_best_model": "mlp",
+        "selection_changes": false,
+        "recorded_margin": 0.0009762773824877335,
+        "corrected_margin": 0.005232016176276777
+      },
+      {
+        "representation": "smiles_bert_pca_16d",
+        "recorded_best_model": "random_forest",
+        "corrected_best_model": "random_forest",
+        "selection_changes": false,
+        "recorded_margin": 0.014824650100801806,
+        "corrected_margin": 0.011937149885737242
+      },
+      {
+        "representation": "smiles_bert_pca_4d",
+        "recorded_best_model": "mlp",
+        "corrected_best_model": "mlp",
+        "selection_changes": false,
+        "recorded_margin": 0.006705001869165783,
+        "corrected_margin": 0.006285288290887814
+      },
+      {
+        "representation": "smiles_bert_pca_8d",
+        "recorded_best_model": "random_forest",
+        "corrected_best_model": "random_forest",
+        "selection_changes": false,
+        "recorded_margin": 0.0048138187613882,
+        "corrected_margin": 0.0019054877797559655
+      }
+    ],
+    "matched_representation_selection_changes": [],
+    "unreduced_arm": {
+      "representation": "smiles_bert_cls_768d",
+      "model": "logistic_regression",
+      "recorded_pooled_oof_auroc": 0.7208041150520152,
+      "recomputed_pooled_oof_auroc": 0.7208841091508437,
+      "abs_delta": 7.999409882841757e-05,
+      "explanation": "The 768-dimensional arm applies no reduction, so its recorded out-of-fold protocol already refits everything inside each fold. The recorded and recomputed values agree, which confirms the arm was never affected by the defect."
+    },
+    "selection_not_changed": true,
+    "selection_not_changed_note": "This script reports whether the corrected protocol would rank a different model first. It does not change the pre-registered endpoint, does not touch the test partition and does not retrain any evaluated model."
+  },
+  "verdicts": {
+    "reduction_fitted_inside_each_training_fold": true,
+    "held_out_rows_cannot_move_the_fold": true,
+    "held_out_labels_cannot_move_the_fold": true,
+    "every_fold_scaffold_disjoint": true,
+    "selected_indices_match_audit": true,
+    "max_fold_auroc_abs_delta": 0.0,
+    "max_mean_fold_auroc_abs_delta": 0.0,
+    "max_pooled_oof_auroc_abs_delta": 0.0,
+    "reproduces_the_audit": true,
+    "tolerance": 1e-09,
+    "training_rows_exclude_validation_and_test": true
+  },
+  "safety": {
+    "audit_file_modified": false,
+    "committed_oof_modified": false,
+    "test_partition_loaded": false,
+    "test_labels_loaded": false,
+    "validation_partition_loaded": false,
+    "models_used_for_evaluation_retrained": false,
+    "selection_changed": false
+  },
+  "files_written": [
+    "results\\smiles_bert_hybrid\\fold_cv_independent_verification\\FOLD_CV_INDEPENDENT_VERIFICATION.json",
+    "results\\smiles_bert_hybrid\\fold_cv_independent_verification\\CORRECTED_ENDPOINT_SELECTION.csv"
+  ]
+}

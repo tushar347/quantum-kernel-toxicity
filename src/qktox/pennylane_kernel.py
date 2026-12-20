@@ -18,6 +18,7 @@ exceeds the configured budget.
 
 from __future__ import annotations
 
+import hashlib
 import time
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -31,9 +32,26 @@ FeatureMapName = Literal["hamming", "angle", "amplitude", "zz", "projected"]
 
 @dataclass(frozen=True)
 class FeatureMapSpec:
-    """Description of one quantum feature map."""
+    """Description of one quantum feature map.
 
-    name: FeatureMapName = "hamming"
+    The default is ``"projected"``. ``"hamming"``, ``"angle"`` and ``"zz"`` are
+    *summation* maps: they add up the input features belonging to a qubit and
+    apply the sum as one rotation, which collapses a 2,048-bit fingerprint into
+    eight rotation angles and leaves only a bit count per block rather than the
+    bit positions. They are retained so the historical kernel results stay
+    reproducible, but a new caller must not receive one by accident.
+
+    ``reps`` is a no-op for the ``projected`` map under a fidelity kernel. Its
+    extra layers apply a fixed rotation and a CNOT ladder that do not depend on
+    the input, so ``U(x)`` and ``U(x')`` receive the same unitary ``W`` and
+    ``|<W psi(x)|W psi(x')>|^2 = |<psi(x)|psi(x')>|^2`` exactly. A
+    ``projected`` spec built with ``reps=2`` therefore produces the same kernel
+    matrix as ``reps=1``, and two rows that differ only in ``reps`` are the
+    same measurement rather than a depth comparison. See
+    ``build_projected_feature_map``.
+    """
+
+    name: FeatureMapName = "projected"
     qubits: int = 4
     reps: int = 1
     entanglement: str = "linear"
@@ -173,9 +191,17 @@ def build_projected_feature_map(
     expectation, and because every input bit carries its own random weight,
     the position of a set bit always changes the encoded state.
 
-    A trainable rotation layer is applied after the encoding so that the map
-    is a genuine variational feature map rather than a bare state
-    preparation.
+    A fixed rotation layer is applied after the encoding. Its angles are
+    constants of the map, not parameters, and it does not depend on the input,
+    so it acts as a single unitary ``W`` applied to every prepared state.
+    Under a fidelity kernel that makes it invisible: the kernel value is
+    ``|<W psi(x)|W psi(x')>|^2 = |<psi(x)|psi(x')>|^2``, so ``spec.reps``
+    cannot move the kernel matrix. This was measured, not assumed: a
+    ``projected`` map at ``reps=1`` and at ``reps=2`` differ in their prepared
+    states by 0.30 in maximum absolute amplitude and produce kernel matrices
+    that agree to 1.3e-15. The same two maps are recorded as separate rows in
+    the stored kernel benchmark, where they agree to 0.0 on every
+    threshold-dependent metric and to 2.3e-06 on the threshold-free ones.
     """
     if n_features < 1:
         raise ValueError("At least one input feature is required")
@@ -268,8 +294,20 @@ def reference_states(
 ) -> np.ndarray:
     """Prepare (and cache) the reference state matrix for a feature map.
 
-    The cache key includes a caller-supplied ``cache_token`` so that two
-    different reference sets of the same length can never be confused.
+    The cache key includes a caller-supplied ``cache_token`` and a digest of the
+    reference matrix itself. The digest is what makes the cache safe: the key
+    used to be ``(name, qubits, reps, entanglement, n_rows, token)``, so two
+    *different* reference matrices with the same row count and the same token
+    collided and the second call silently received the first call's states.
+
+    Measured before the fix: a reference matrix and an unrelated one of the
+    same length, passed under one token, returned a fidelity of 1.0 where the
+    correct value was 0.235. Every production call site passes a distinct token
+    per reference matrix, so no stored result was affected, but the failure is
+    silent and the key gives a caller no way to know it is wrong.
+
+    Hashing the content costs one pass over the matrix, which is negligible
+    beside preparing the states.
     """
     key = (
         spec.name,
@@ -277,6 +315,8 @@ def reference_states(
         spec.reps,
         spec.entanglement,
         int(reference.shape[0]),
+        int(reference.shape[1]),
+        hashlib.sha256(np.ascontiguousarray(reference).tobytes()).hexdigest(),
         cache_token or "",
     )
     cached = _STATE_CACHE.get(key)

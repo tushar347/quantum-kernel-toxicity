@@ -1,0 +1,125 @@
+{
+  "generated_at_utc": "2026-12-17T05:45:04.244733+00:00",
+  "written_by": "scripts/smiles_bert/21_corrected_paired_statistics.py",
+  "purpose": "Correct two statistical reporting defects in the frozen-test paired comparison table without deleting, overwriting or recomputing any existing result.",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "n_test": 2165,
+  "n_positive": 1041,
+  "n_negative": 1124,
+  "defects": {
+    "group_aware_qualifying_groups": {
+      "stored_value": [
+        1182
+      ],
+      "corrected_value": 98,
+      "cause": "The column was filled from PairedComparison.group_count, which paired_bootstrap sets to len(group_list) \u2014 the number of bootstrap resampling units \u2014 rather than the number of groups passing the 'two members and both classes' filter.",
+      "consequence": "group_aware_reported was gated on 1182 >= 5, so the '5 qualifying groups' rule was never actually tested. After correction the gate is 98 >= 5 and still passes, so the reported flag is unchanged.",
+      "affects_p_values": false,
+      "affects_intervals": false,
+      "affects_classification": false
+    },
+    "n_scaffold_groups": {
+      "stored_value": [
+        1182
+      ],
+      "test_manifest_value": 1186,
+      "corrected_value": 1186,
+      "bootstrap_value": 1182,
+      "cause": "Two conventions for the five acyclic molecules, whose Bemis-Murcko scaffold is empty. scripts/smiles_bert/19_paired_statistics.py folds them into one '__acyclic__' sentinel group; qktox.classical_cv.scaffold_group_ids gives each its own group.",
+      "resolution": "The reporting convention is the per-molecule one, because it is what TEST_MANIFEST.json and the fold-CV code already use and because an acyclic molecule genuinely shares no scaffold with another. The bootstrap's own unit count is preserved as n_bootstrap_groups so the interval is still describable.",
+      "affects_p_values": false,
+      "affects_intervals": false,
+      "affects_classification": false
+    }
+  },
+  "group_composition": {
+    "sentinel_group_per_acyclic_molecule": {
+      "n_groups": 1182,
+      "n_qualifying": 98,
+      "n_singleton_groups": 856,
+      "n_one_class_multi_member_groups": 228
+    },
+    "own_group_per_acyclic_molecule": {
+      "n_groups": 1186,
+      "n_qualifying": 98,
+      "n_singleton_groups": 861,
+      "n_one_class_multi_member_groups": 227
+    },
+    "n_acyclic_molecules": 5,
+    "acyclic_labels": [
+      0
+    ],
+    "qualifying_group_sets_identical": true,
+    "qualifying_group_order_identical": true,
+    "why_identical": "Every acyclic molecule is label 0, so under both conventions the acyclic groups fail the 'both classes present' filter and are excluded. The 98 qualifying groups are the same set with the same members and the same sorted order."
+  },
+  "independent_verification": {
+    "method": "AUROC, the DeLong p-value and the group-aware Wilcoxon p-value were recomputed from the stored test predictions. The group test was recomputed directly from per-group AUROC differences, not through paired_bootstrap, under both grouping conventions.",
+    "max_abs_auroc_delta": 2.220446049250313e-16,
+    "max_abs_delong_p_delta": 9.90960785651751e-17,
+    "max_abs_group_aware_p_delta": 1.1102230246251565e-16,
+    "max_abs_p_delta_between_conventions": 0.0,
+    "classifications_unchanged": true,
+    "family_summary_identical": true,
+    "bootstrap_recomputed": false,
+    "bootstrap_note": "The stored scaffold-grouped bootstrap intervals are carried forward unchanged. The defect is in two label columns, the bootstrap resampling unit is explicitly recorded, and re-running 2,000 replicates for 31 comparisons would change nothing that is reported."
+  },
+  "inherited_from_source_manifest": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 0,
+    "bootstrap_units": "scaffold groups",
+    "equivalence_bound": 0.01,
+    "families": {
+      "all_classical_baselines": 8,
+      "fingerprint_vs_smiles_bert": 7,
+      "primary_matched": 2,
+      "secondary_matched": 12,
+      "unmatched_reference": 2
+    },
+    "endpoint_selection_training_oof": {
+      "smiles_bert_anova_4d": {
+        "scores": {
+          "lightgbm": 0.6484607085268832,
+          "logistic_regression": 0.6622492257513892,
+          "mlp": 0.6610895585189298,
+          "random_forest": 0.6428905219946197
+        },
+        "selected": "logistic_regression"
+      },
+      "smiles_bert_anova_8d": {
+        "scores": {
+          "lightgbm": 0.6644015185628829,
+          "logistic_regression": 0.6687297695187744,
+          "mlp": 0.67382117802072,
+          "random_forest": 0.6728449006382322
+        },
+        "selected": "mlp"
+      },
+      "smiles_bert_cls_768d": {
+        "scores": {
+          "lightgbm": 0.7433045071120916,
+          "logistic_regression": 0.7208041150520152,
+          "mlp": 0.7422910507664899,
+          "random_forest": 0.7399193097844154
+        },
+        "selected": "lightgbm"
+      }
+    }
+  },
+  "safety": {
+    "source_table_modified": false,
+    "source_manifest_modified": false,
+    "test_predictions_modified": false,
+    "test_labels_modified": false,
+    "models_retrained": false,
+    "test_used_for_selection": false,
+    "test_used_for_threshold": false,
+    "quantum_advantage_claimed": false
+  },
+  "files_written": [
+    "results\\smiles_bert_hybrid\\final_test\\statistics_corrected_v2\\TEST_PAIRED_COMPARISONS_corrected.csv",
+    "results\\smiles_bert_hybrid\\final_test\\statistics_corrected_v2\\TEST_PAIRED_FAMILY_SUMMARY_corrected.csv",
+    "results\\smiles_bert_hybrid\\final_test\\statistics_corrected_v2\\TEST_PAIRED_STATISTICS_MANIFEST_corrected.json"
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "generated_at_utc": "2026-12-17T05:54:55.881719+00:00",
+  "written_by": "scripts/smiles_bert/23_fold_cv_perturbation_control.py",
+  "purpose": "Show that the zero perturbation delta reported by 22_verify_fold_cv_independently.py is a property of the protocol and not an artefact of a test that never reads the perturbed matrix.",
+  "method": "The identical offset is applied to the held-out rows in one arm and to the training rows in the other, and the fold's fitted scaler and reducer are compared with the unperturbed fit in both.",
+  "offset": 1000.0,
+  "n_folds_tested": 15,
+  "rows": [
+    {
+      "representation": "pca_4d",
+      "fold": 0,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000006,
+        "scaler_scale_max_abs_delta": 2.7755575615628914e-15,
+        "reducer_parameter_max_abs_delta": 4.718447854656915e-16,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_4d",
+      "fold": 1,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000005,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 5.48172618408671e-16,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_4d",
+      "fold": 2,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000007,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 6.661338147750939e-16,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 0,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000006,
+        "scaler_scale_max_abs_delta": 2.7755575615628914e-15,
+        "reducer_parameter_max_abs_delta": 2.67841304690819e-15,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 1,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000005,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 8.81239525796218e-16,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_8d",
+      "fold": 2,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000007,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 9.211381657436846e-16,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 0,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000006,
+        "scaler_scale_max_abs_delta": 2.7755575615628914e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 1,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000005,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_4d",
+      "fold": 2,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000007,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 0,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000006,
+        "scaler_scale_max_abs_delta": 2.7755575615628914e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 1,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000005,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "anova_8d",
+      "fold": 2,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000007,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 0,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000006,
+        "scaler_scale_max_abs_delta": 2.7755575615628914e-15,
+        "reducer_parameter_max_abs_delta": 2.7184743171815295e-15,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 1,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000005,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 4.517219931443606e-15,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    },
+    {
+      "representation": "pca_16d",
+      "fold": 2,
+      "offset": 1000.0,
+      "held_out_arm": {
+        "scaler_mean_max_abs_delta": 0.0,
+        "scaler_scale_max_abs_delta": 0.0,
+        "reducer_parameter_max_abs_delta": 0.0,
+        "selected_indices_changed": 0.0
+      },
+      "training_arm": {
+        "scaler_mean_max_abs_delta": 1000.0000000000007,
+        "scaler_scale_max_abs_delta": 3.552713678800501e-15,
+        "reducer_parameter_max_abs_delta": 3.074623888821293e-14,
+        "selected_indices_changed": 0.0
+      },
+      "held_out_perturbation_leaves_fold_unchanged": true,
+      "training_perturbation_moves_fold": true,
+      "test_can_distinguish_the_two_arms": true
+    }
+  ],
+  "verdicts": {
+    "held_out_perturbation_never_moves_the_fold": true,
+    "training_perturbation_always_moves_the_fold": true,
+    "test_is_not_vacuous": true,
+    "interpretation": "The two arms are distinguished on every fold, so a zero held-out delta is evidence that the reduction is fitted inside the fold rather than evidence that the test is inert."
+  },
+  "safety": {
+    "test_partition_loaded": false,
+    "test_labels_loaded": false,
+    "validation_partition_loaded": false,
+    "evaluated_models_retrained": false,
+    "existing_results_modified": false
+  }
+}

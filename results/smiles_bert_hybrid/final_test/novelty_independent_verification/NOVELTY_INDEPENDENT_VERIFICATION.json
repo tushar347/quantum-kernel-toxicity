@@ -1,0 +1,252 @@
+{
+  "generated_at_utc": "2026-12-17T06:16:53.334048+00:00",
+  "written_by": "scripts/smiles_bert/25_verify_novelty_analysis.py",
+  "purpose": "Independently verify the direction, boundaries, group counts, class balance and uncertainty of the novelty-stratified analysis, and state what the novel band's resolution allows.",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "n_test": 2165,
+  "direction": {
+    "definition": "novelty(x) = 1 - max Tanimoto similarity to the TRAINING set",
+    "recomputed_from_training_smiles": true,
+    "recompute_elapsed_seconds": 6.311046700000588,
+    "max_abs_deviation_from_stored": 0.0,
+    "exactly_equal_to_stored": true,
+    "stored_column_is_dissimilarity": true,
+    "similarity_min": 0.1724137931034483,
+    "similarity_max": 1.0,
+    "n_test_with_novelty_exactly_zero": 9,
+    "identical_neighbours_are_the_most_familiar": true,
+    "direction_check": "A molecule whose nearest training neighbour has Tanimoto 1.0 must have novelty 0 and sit in the familiar band. If the column were a similarity, those molecules would sit at 1.0 and would be labelled novel, inverting every band conclusion.",
+    "identical_neighbour_note": "These are not duplicate SMILES. They are pairs that differ by a ring size or a bond placement that the radius-2 Morgan fingerprint cannot distinguish, so their Tanimoto is exactly 1.0 while their InChIKey, parent key and scaffold all differ. The split keeps them apart because the split is scaffold-grouped, not because the fingerprint tells them apart."
+  },
+  "boundaries": {
+    "rule": "familiar <= 0.4 < intermediate <= 0.6 < novel",
+    "source": "qktox.classical_evaluation.novelty_bin",
+    "expected_edges": [
+      0.0,
+      0.4,
+      0.6,
+      1.0
+    ],
+    "n_at_familiar_edge": 8,
+    "n_at_intermediate_edge": 12,
+    "edge_molecules_assigned_to_lower_band": true,
+    "bands_from_stored_match_bands_from_recomputed": true,
+    "all_values_in_unit_interval": true
+  },
+  "group_counts": {
+    "per_band": [
+      {
+        "novelty_band": "familiar",
+        "n": 1416,
+        "n_scaffold_groups": 771,
+        "n_positive": 710,
+        "n_negative": 706,
+        "positive_rate": 0.501412429378531,
+        "novelty_min": 0.0,
+        "novelty_max": 0.4
+      },
+      {
+        "novelty_band": "intermediate",
+        "n": 458,
+        "n_scaffold_groups": 286,
+        "n_positive": 236,
+        "n_negative": 222,
+        "positive_rate": 0.5152838427947598,
+        "novelty_min": 0.40217391304347827,
+        "novelty_max": 0.6
+      },
+      {
+        "novelty_band": "novel",
+        "n": 291,
+        "n_scaffold_groups": 218,
+        "n_positive": 95,
+        "n_negative": 196,
+        "positive_rate": 0.32646048109965636,
+        "novelty_min": 0.6020408163265306,
+        "novelty_max": 0.8275862068965517
+      },
+      {
+        "novelty_band": "all",
+        "n": 2165,
+        "n_scaffold_groups": 1182,
+        "n_positive": 1041,
+        "n_negative": 1124,
+        "positive_rate": 0.4808314087759815,
+        "novelty_min": 0.0,
+        "novelty_max": 0.8275862068965517
+      }
+    ],
+    "stored_per_band": [
+      {
+        "novelty_band": "all",
+        "n": 2165,
+        "n_scaffold_groups": 1182,
+        "n_positive": 1041,
+        "n_negative": 1124,
+        "positive_rate": 0.4808314087759815
+      },
+      {
+        "novelty_band": "familiar",
+        "n": 1416,
+        "n_scaffold_groups": 771,
+        "n_positive": 710,
+        "n_negative": 706,
+        "positive_rate": 0.501412429378531
+      },
+      {
+        "novelty_band": "intermediate",
+        "n": 458,
+        "n_scaffold_groups": 286,
+        "n_positive": 236,
+        "n_negative": 222,
+        "positive_rate": 0.5152838427947598
+      },
+      {
+        "novelty_band": "novel",
+        "n": 291,
+        "n_scaffold_groups": 218,
+        "n_positive": 95,
+        "n_negative": 196,
+        "positive_rate": 0.3264604810996563
+      }
+    ],
+    "matches_stored_table": true,
+    "n_scaffold_groups_total": 1182,
+    "sum_of_per_band_group_counts": 1275,
+    "n_groups_spanning_more_than_one_band": 90,
+    "why_the_counts_need_not_sum": "A scaffold group can contain molecules at different distances from the training set, so the same group appears in more than one band. The per-band group counts therefore sum to more than the partition total, which is a property of the stratification and not an error."
+  },
+  "class_balance": {
+    "contingency": {
+      "familiar": {
+        "negative": 706,
+        "positive": 710
+      },
+      "intermediate": {
+        "negative": 222,
+        "positive": 236
+      },
+      "novel": {
+        "negative": 196,
+        "positive": 95
+      }
+    },
+    "chi2_statistic": 32.35980419227615,
+    "chi2_dof": 2,
+    "chi2_p_value": 9.400648232610647e-08,
+    "label_is_associated_with_band": true,
+    "novel_positive_rate": 0.32646048109965636,
+    "familiar_positive_rate": 0.501412429378531,
+    "interpretation": "The bands are not balanced on the label. A per-band AUROC difference therefore mixes a structural-novelty effect with a class-balance effect, and the two cannot be separated with this design. AUROC is itself invariant to the class ratio, so the balance affects the interpretation of the comparison rather than the AUROC value; the threshold-dependent metrics (F1, MCC) are affected directly."
+  },
+  "metric_verification": {
+    "n_band_rows_recomputed": 172,
+    "max_abs_auroc_delta": 0.0,
+    "max_abs_bootstrap_mean_delta": 0.0,
+    "max_abs_ci_low_delta": 0.0,
+    "max_abs_ci_high_delta": 0.0,
+    "max_abs_auprc_delta": 5.551115123125783e-17,
+    "max_abs_positive_f1_delta": 8.326672684688674e-17,
+    "max_abs_mcc_delta": 9.8879238130678e-17,
+    "tolerance": 1e-12,
+    "reproduces_the_stored_table": true,
+    "threshold_policy": "fixed 0.50 for every model in every band"
+  },
+  "uncertainty": {
+    "bootstrap": {
+      "units": "scaffold groups",
+      "replicates": 2000,
+      "seed": 0,
+      "metric": "auroc"
+    },
+    "ci_width_by_band": [
+      {
+        "novelty_band": "all",
+        "min": 0.04659942317332344,
+        "median": 0.05871307426177974,
+        "max": 0.06833205156091848
+      },
+      {
+        "novelty_band": "familiar",
+        "min": 0.054124532123444036,
+        "median": 0.07685500363957931,
+        "max": 0.08598667720735365
+      },
+      {
+        "novelty_band": "intermediate",
+        "min": 0.08849588835502009,
+        "median": 0.11289124036631848,
+        "max": 0.1396041702014813
+      },
+      {
+        "novelty_band": "novel",
+        "min": 0.12702885457383728,
+        "median": 0.1488385497196909,
+        "max": 0.1744524525304335
+      }
+    ],
+    "novel_band": {
+      "n_molecules": 291,
+      "n_scaffold_groups": 218,
+      "n_positive": 95,
+      "n_negative": 196,
+      "positive_rate": 0.32646048109965636,
+      "ci_width_min": 0.12702885457383728,
+      "ci_width_median": 0.1488385497196909,
+      "ci_width_max": 0.1744524525304335
+    },
+    "familiar_band_ci_width_median": 0.07685500363957931,
+    "smallest_resolvable_difference": "Two models whose novel-band AUROCs differ by less than about 0.10 cannot be separated in the novel band, because the 95% intervals are 0.13 to 0.17 wide there against 0.05 to 0.09 in the familiar band. Only a difference large enough to be visible across that width may be described as a novelty effect.",
+    "verdict": "The novel band's uncertainty is too large for any strong band-specific conclusion about a small difference. A large degradation, of the order of 0.10 AUROC or more, is visible; a small one is not."
+  },
+  "cross_partition_geometry": {
+    "note": "Only the split geometry is read here. No model was trained and no prediction was made for r1-r4, so nothing in this section is a performance result.",
+    "novel_band_n_by_partition": {
+      "scaffold_r0": 291,
+      "scaffold_r1": 291,
+      "scaffold_r2": 344,
+      "scaffold_r3": 336,
+      "scaffold_r4": 348
+    },
+    "novel_band_positive_rate_by_partition": {
+      "scaffold_r0": 0.32646048109965636,
+      "scaffold_r1": 0.29553264604810997,
+      "scaffold_r2": 0.34593023255813954,
+      "scaffold_r3": 0.2976190476190476,
+      "scaffold_r4": 0.47988505747126436
+    },
+    "novel_band_n_range": [
+      291,
+      348
+    ],
+    "novel_band_positive_rate_range": [
+      0.29553264604810997,
+      0.47988505747126436
+    ],
+    "every_partition_has_a_novel_band_below_350_molecules": true,
+    "warning": "The novel band is small in every partition, and its positive rate moves from 0.30 to 0.48 across the five partitions. The r0 novel band is one draw from that spread, not a stable property of the dataset."
+  },
+  "verdicts": {
+    "novelty_direction_correct": true,
+    "band_boundaries_correct": true,
+    "group_counts_match_stored_table": true,
+    "metrics_and_intervals_reproduce": true,
+    "label_confounds_the_band_comparison": true,
+    "novel_band_uncertainty_is_large": true,
+    "novel_band_too_small_for_small_difference_claims": true
+  },
+  "safety": {
+    "stored_novelty_column_modified": false,
+    "stratified_table_modified": false,
+    "test_predictions_modified": false,
+    "test_labels_modified": false,
+    "models_trained": false,
+    "test_used_for_selection": false,
+    "novelty_findings_exaggerated": false
+  },
+  "files_written": [
+    "results\\smiles_bert_hybrid\\final_test\\novelty_independent_verification\\NOVELTY_INDEPENDENT_VERIFICATION.json",
+    "results\\smiles_bert_hybrid\\final_test\\novelty_independent_verification\\NOVELTY_BAND_GEOMETRY_all_partitions.csv"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-12-16T22:21:01.159477+00:00",
+  "written_by": "scripts/smiles_bert/19_paired_statistics.py",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "n_test": 2165,
+  "n_positive": 1041,
+  "n_negative": 1124,
+  "n_scaffold_groups": 1182,
+  "primary_metric": "auroc",
+  "secondary_metric": "auprc",
+  "statistics": {
+    "delong": "DeLong's test on placement values, paired molecule-level",
+    "bootstrap": "paired bootstrap resampling scaffold groups",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 0,
+    "bootstrap_units": "scaffold groups",
+    "group_aware": "Wilcoxon signed-rank over per-scaffold-group differences, reported only when at least 5 groups qualify",
+    "multiple_comparison": "Holm-Bonferroni within each family, never across families"
+  },
+  "families": {
+    "all_classical_baselines": 8,
+    "fingerprint_vs_smiles_bert": 7,
+    "primary_matched": 2,
+    "secondary_matched": 12,
+    "unmatched_reference": 2
+  },
+  "endpoint_selection_training_oof": {
+    "smiles_bert_anova_4d": {
+      "scores": {
+        "lightgbm": 0.6484607085268832,
+        "logistic_regression": 0.6622492257513892,
+        "mlp": 0.6610895585189298,
+        "random_forest": 0.6428905219946197
+      },
+      "selected": "logistic_regression"
+    },
+    "smiles_bert_anova_8d": {
+      "scores": {
+        "lightgbm": 0.6644015185628829,
+        "logistic_regression": 0.6687297695187744,
+        "mlp": 0.67382117802072,
+        "random_forest": 0.6728449006382322
+      },
+      "selected": "mlp"
+    },
+    "smiles_bert_cls_768d": {
+      "scores": {
+        "lightgbm": 0.7433045071120916,
+        "logistic_regression": 0.7208041150520152,
+        "mlp": 0.7422910507664899,
+        "random_forest": 0.7399193097844154
+      },
+      "selected": "lightgbm"
+    }
+  },
+  "endpoint_selection_note": "The classical endpoint of every matched comparison is the model with the highest pooled training-side out-of-fold AUROC on that representation. No test number participates in that choice.",
+  "classification_counts": {
+    "significant": 18,
+    "inconclusive": 8,
+    "practically_equivalent": 5
+  },
+  "equivalence_bound": 0.01,
+  "equivalence_bound_note": "The bound is a reporting convention for this table, not a quantity the study was powered for. Every raw interval is reported so a reader can apply a different bound.",
+  "matched_rule": "A comparison is matched only when both arms consume the identical reduced matrix and the identical training-fitted projection. The unmatched comparisons are reported and labelled, never presented as matched.",
+  "stale_artefact": {
+    "path": "results/publication_benchmark_v1/statistics/PAIRED_COMPARISONS.csv",
+    "reused": false,
+    "overwritten": false,
+    "reason": "All 15 of its rows record group_count == n_pairs and a null group_aware_p_value, so its bootstrap resampled molecules rather than scaffold groups, contrary to its own manifest."
+  },
+  "trained_here": false,
+  "test_used_for_selection": false,
+  "test_used_for_threshold": false,
+  "committed_artefacts_modified": false,
+  "quantum_advantage_claimed": false,
+  "files_written": [
+    "results\\smiles_bert_hybrid\\final_test\\statistics\\TEST_PAIRED_COMPARISONS.csv",
+    "results\\smiles_bert_hybrid\\final_test\\statistics\\TEST_PAIRED_FAMILY_SUMMARY.csv",
+    "results\\smiles_bert_hybrid\\final_test\\statistics\\TEST_PAIRED_STATISTICS_MANIFEST.json"
+  ]
+}

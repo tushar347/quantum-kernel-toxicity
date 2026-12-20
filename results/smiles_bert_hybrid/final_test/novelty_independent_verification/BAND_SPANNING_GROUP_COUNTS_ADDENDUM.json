@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-12-17T06:26:36.079923+00:00",
+  "written_by": "scripts/smiles_bert/27_band_spanning_addendum.py",
+  "purpose": "Disambiguate the two scaffold-group spanning counts that 26_novelty_degradation_analysis.py and 17_novelty_stratified_analysis.py each rely on.",
+  "split": "scaffold_r0",
+  "partition": "test",
+  "group_convention": "acyclic molecules share one '__acyclic__' sentinel group, matching scripts/smiles_bert/17_novelty_stratified_analysis.py",
+  "counts": {
+    "n_scaffold_groups": 1182,
+    "n_groups_spanning_familiar_and_novel": 5,
+    "n_groups_spanning_familiar_and_intermediate": 71,
+    "n_groups_spanning_intermediate_and_novel": 20,
+    "n_groups_spanning_more_than_one_band": 90
+  },
+  "band_group_counts": {
+    "familiar": 771,
+    "intermediate": 286,
+    "novel": 218
+  },
+  "sum_of_band_group_counts": 1275,
+  "why_the_sum_exceeds_the_partition_total": "A group that spans two bands is counted in both band columns, so the band group counts sum to more than the number of groups in the partition. This is a property of the stratification and not an error.",
+  "which_count_supports_which_claim": {
+    "n_groups_spanning_familiar_and_novel": "This is the count the degradation estimator's bootstrap depends on: these groups make AUROC(familiar) and AUROC(novel) dependent, so both bands must be recomputed inside each replicate rather than bootstrapped separately.",
+    "n_groups_spanning_more_than_one_band": "This is the count that explains why the per-band group columns of TEST_NOVELTY_STRATIFIED.csv sum to more than the partition group total. It includes the intermediate band and is not the figure the two-band degradation bootstrap rests on."
+  },
+  "source_report": "results\\smiles_bert_hybrid\\final_test\\novelty_independent_verification\\NOVELTY_DEGRADATION_REPORT.json",
+  "source_report_modified": false,
+  "source_report_field_in_question": "band_sizes.n_groups_spanning_both_bands",
+  "source_report_field_value": 5,
+  "source_report_field_meaning": "That field holds the familiar-and-novel count only. It does not include the intermediate band.",
+  "safety": {
+    "source_report_modified": false,
+    "test_predictions_modified": false,
+    "test_labels_modified": false,
+    "models_trained": false,
+    "test_used_for_selection": false
+  }
+}
